@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>グッズ計算</title>
+
+<style>
+body {
+  font-family: sans-serif;
+  padding: 20px;
+}
+.item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  align-items: center;
+}
+button {
+  width: 30px;
+  height: 30px;
+  font-size: 18px;
+}
+.qty {
+  margin: 0 10px;
+  font-size: 18px;
+}
+.total {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+</style>
+
+<script>
+let items = [
+  {name: "商品1", price: 500, qty: 0},
+  {name: "商品2", price: 1000, qty: 0},
+  {name: "商品3", price: 3000, qty: 0}
+];
+
+function update() {
+  let list = document.getElementById("list");
+  list.innerHTML = "";
+  let total = 0;
+
+  items.forEach((item, i) => {
+    total += item.price * item.qty;
+
+    list.innerHTML += `
+      <div class="item">
+        <div>${item.name} (${item.price}円)</div>
+        <div>
+          <button onclick="changeQty(${i}, -1)">−</button>
+          <span class="qty">${item.qty}</span>
+          <button onclick="changeQty(${i}, 1)">＋</button>
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById("total").innerText = total + "円";
+}
+
+function changeQty(index, change) {
+  items[index].qty += change;
+  if (items[index].qty < 0) items[index].qty = 0;
+  update();
+}
+
+window.onload = update;
+</script>
+
+</head>
+
+<body>
+
+<h2>グッズ計算</h2>
+
+<div id="list"></div>
+
+<div class="total">
+合計：<span id="total">0円</span>
+</div>
+
+</body>
+</html>
